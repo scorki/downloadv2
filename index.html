@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScorkibotV2 - 安全、自主的個人 搜尋型AI 助手</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* 冷色調櫻花粉紫主題色彩 */
+            --bg-gradient-start: #1e1e2f;
+            --bg-gradient-mid: #2a2d48;
+            --bg-gradient-end: #3b304a;
+            
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(230, 200, 220, 0.18);
+            --card-hover-bg: rgba(255, 255, 255, 0.12);
+            
+            --cool-pink: #f4acb7;
+            --accent-purple: #9d4edd;
+            --cool-blue: #70a1ff;
+            --text-light: #f1f2f6;
+            --text-muted: #b8c1ec;
+            --command-bg: rgba(244, 172, 183, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            /* 冷色夜櫻漸層背景 */
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 50%, var(--bg-gradient-end) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 45px 35px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--card-border);
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+
+        /* 本機模式標籤 - 冷綠/藍綠 */
+        .badge {
+            display: inline-block;
+            background: rgba(46, 213, 115, 0.15);
+            color: #2ed573;
+            border: 1px solid rgba(46, 213, 115, 0.3);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .badge i {
+            margin-right: 6px;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            color: var(--cool-pink);
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(244, 172, 183, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 35px auto;
+            line-height: 1.7;
+        }
+
+        /* 冷粉藍漸層下載按鈕 */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--cool-pink) 0%, #c77dff 100%);
+            color: #1e1e2f;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 16px 42px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(244, 172, 183, 0.25);
+            transition: all 0.3s ease;
+            margin-bottom: 45px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(244, 172, 183, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* 特色卡片區塊 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            background: var(--card-hover-bg);
+            border-color: rgba(244, 172, 183, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            color: var(--cool-pink);
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .command-tag {
+            background: var(--command-bg);
+            color: var(--cool-pink);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+            border: 1px solid rgba(244, 172, 183, 0.2);
+        }
+
+        /* 聯絡我們與頁尾 */
+        .contact-section {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-link {
+            color: var(--cool-pink);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .contact-link:hover {
+            color: var(--cool-blue);
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: rgba(184, 193, 236, 0.6);
+        }
+
+        /* 響應式調整 */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+            .download-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 頂部標頭與狀態 -->
+        <div class="header">
+            <div class="badge">
+                <i class="fa-solid fa-desktop"></i> 本機模式啟用中
+            </div>
+            <h1>ScorkiBotV2</h1>
+            <p class="subtitle">
+                ScorkibotV2 專為個人資料安全而生。由Scorkibot衍生。我們採用<strong>本機模式</strong>運行，不會主動追蹤或私下儲存您的個人敏感資訊。可以搜尋不同功能。所有知識庫記憶均由您自主控制，讓您用得安心無負擔！
+            </p>
+        </div>
+
+        <!-- 下載按鈕 -->
+        <a href="https://scorki.pse.is/botv2" class="download-btn" target="_blank">
+            <i class="fa-solid fa-download"></i> 立即下載 ScorkibotV2
+        </a>
+
+        <!-- 三大隱私訴求卡片 -->
+        <div class="features-grid">
+            <!-- 訴求 1 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>本機運作，資料不外洩</h3>
+                <p>
+                    ScorkibotV2對話與搜尋主要在您的本地裝置執行，不經過未授權的第三方雲端伺服器備份或進行個人數據挖掘，從源頭徹底保障隱私安全。
+                </p>
+            </div>
+
+            <!-- 訴求 2 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <h3>透明掌控，完全自主</h3>
+                <p>
+                    系統不會偷偷記錄私人隱私。只有在使用 <span class="command-tag">/learn</span> 指令時才會儲存特定資訊；若想刪除，隨時能透過 <span class="command-tag">/forget</span> 清除指定內容，記憶完全公開透明。
+                </p>
+            </div>
+
+            <!-- 訴求 3 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-broom"></i>
+                </div>
+                <h3>隨手清空，不留痕跡</h3>
+                <p>
+                    對話完畢後，您可以隨時點擊工作區選單的「清除畫面」或輸入 <span class="command-tag">/clear</span> 一鍵重置當前對話，防止身邊其他人看到對話紀錄。
+                </p>
+            </div>
+        </div>
+
+        <!-- 聯絡我們與 Footer -->
+        <div class="contact-section">
+            <div>
+                <span>聯絡我們：</span>
+                <a href="mailto:scorki.service@gmail.com" class="contact-link">
+                    <i class="fa-regular fa-envelope"></i> scorki.service@gmail.com
+                </a>
+            </div>
+            <footer>
+                <p>© 2026 Scorkibot. Designed with privacy in mind.</p>
+            </footer>
+        </div>
+    </div>
+
+</body>
+</html>
