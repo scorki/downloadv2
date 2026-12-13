@@ -1,220 +1,355 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScorkibotV2 - 安全、自主的個人 搜尋型AI 助手</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome 圖示 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <title>ScorkibotV2 - 安全、自主的個人搜尋型 AI 助手</title>
     <style>
-        :root {
-            /* 冷色調櫻花粉紫主題色彩 */
-            --bg-gradient-start: #1e1e2f;
-            --bg-gradient-mid: #2a2d48;
-            --bg-gradient-end: #3b304a;
-            
-            --card-bg: rgba(255, 255, 255, 0.08);
-            --card-border: rgba(230, 200, 220, 0.18);
-            --card-hover-bg: rgba(255, 255, 255, 0.12);
-            
-            --cool-pink: #f4acb7;
-            --accent-purple: #9d4edd;
-            --cool-blue: #70a1ff;
-            --text-light: #f1f2f6;
-            --text-muted: #b8c1ec;
-            --command-bg: rgba(244, 172, 183, 0.15);
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Noto Sans TC', sans-serif;
         }
 
         body {
-            /* 冷色夜櫻漸層背景 */
-            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 50%, var(--bg-gradient-end) 100%);
-            color: var(--text-light);
+            background-color: #ffffff;
+            background-image: linear-gradient(#f7eef3 1px, transparent 1px), linear-gradient(90deg, #f7eef3 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #444444;
+            font-family: "PMingLiU", "新細明體", Verdana, Tahoma, sans-serif;
+            font-size: 13px;
+            line-height: 1.75;
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 30px 20px;
+            padding: 30px 15px;
         }
 
+        /* 2000年代清爽白底框體 */
         .container {
-            max-width: 900px;
+            max-width: 780px;
             width: 100%;
-            background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 24px;
-            padding: 45px 35px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
-            border: 1px solid var(--card-border);
+            background-color: #ffffff;
+            border: 1px solid #d8b4c6;
+            box-shadow: 4px 4px 0px #f2e1ea;
+            padding: 35px 30px;
             text-align: center;
         }
 
+        /* 頂部標頭區 */
         .header {
-            margin-bottom: 35px;
+            border-bottom: 1px dashed #dfb8cc;
+            padding-bottom: 24px;
+            margin-bottom: 26px;
         }
 
-        /* 本機模式標籤 - 冷綠/藍綠 */
         .badge {
             display: inline-block;
-            background: rgba(46, 213, 115, 0.15);
-            color: #2ed573;
-            border: 1px solid rgba(46, 213, 115, 0.3);
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 20px;
-        }
-
-        .badge i {
-            margin-right: 6px;
+            background-color: #f4fbf6;
+            color: #2e8b57;
+            border: 1px solid #9fd3b2;
+            padding: 2px 12px;
+            font-size: 12px;
+            margin-bottom: 14px;
+            font-family: Tahoma, "PMingLiU", sans-serif;
         }
 
         h1 {
-            font-size: 2.6rem;
-            color: var(--cool-pink);
+            font-size: 28px;
+            color: #cc3377;
+            font-weight: bold;
+            letter-spacing: 1.5px;
             margin-bottom: 12px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-shadow: 0 0 20px rgba(244, 172, 183, 0.3);
         }
 
         .subtitle {
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            max-width: 720px;
-            margin: 0 auto 35px auto;
-            line-height: 1.7;
+            color: #555555;
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: 13px;
         }
 
-        /* 冷粉藍漸層下載按鈕 */
+        /* 2000年代經典高光立體按鈕 */
         .download-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: linear-gradient(135deg, var(--cool-pink) 0%, #c77dff 100%);
-            color: #1e1e2f;
-            font-size: 1.2rem;
+            display: inline-block;
+            background: linear-gradient(180deg, #ffffff 0%, #fce8f2 50%, #f5cce0 100%);
+            color: #a62662;
+            font-size: 14px;
             font-weight: bold;
-            padding: 16px 42px;
-            border-radius: 50px;
-            text-decoration: none;
-            box-shadow: 0 6px 20px rgba(244, 172, 183, 0.25);
-            transition: all 0.3s ease;
-            margin-bottom: 45px;
+            padding: 10px 34px;
+            border: 1px solid #c97da3;
+            border-bottom: 2px solid #9e4772;
+            border-right: 2px solid #9e4772;
+            cursor: pointer;
+            font-family: "PMingLiU", "新細明體", sans-serif;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
         }
 
         .download-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 28px rgba(244, 172, 183, 0.4);
-            filter: brightness(1.1);
+            background: linear-gradient(180deg, #fff7fb 0%, #f7d7e7 100%);
+            color: #801949;
+        }
+
+        .download-btn:active {
+            border: 1px solid #9e4772;
+            transform: translate(1px, 1px);
         }
 
         /* 特色卡片區塊 */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
             text-align: left;
         }
 
         .feature-card {
-            background: rgba(255, 255, 255, 0.04);
-            padding: 28px;
-            border-radius: 18px;
-            border: 1px solid var(--card-border);
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-            background: var(--card-hover-bg);
-            border-color: rgba(244, 172, 183, 0.4);
-        }
-
-        .feature-icon {
-            font-size: 1.8rem;
-            color: var(--cool-pink);
-            margin-bottom: 16px;
+            background-color: #fffafd;
+            border: 1px solid #e6c6d6;
+            padding: 18px 16px;
         }
 
         .feature-card h3 {
-            font-size: 1.15rem;
-            margin-bottom: 12px;
-            color: var(--text-light);
+            font-size: 14px;
+            color: #b82e6f;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #e2bed0;
         }
 
         .feature-card p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            line-height: 1.6;
+            font-size: 12.5px;
+            color: #555555;
         }
 
         .command-tag {
-            background: var(--command-bg);
-            color: var(--cool-pink);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-family: monospace;
+            background-color: #fdf0f6;
+            color: #c2185b;
+            border: 1px solid #e5b3cc;
+            padding: 0 5px;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
             font-weight: bold;
-            border: 1px solid rgba(244, 172, 183, 0.2);
         }
 
         /* 聯絡我們與頁尾 */
         .contact-section {
-            margin-top: 40px;
-            padding-top: 25px;
-            border-top: 1px solid var(--card-border);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px dashed #dfb8cc;
+            font-size: 12px;
+            color: #666666;
         }
 
         .contact-link {
-            color: var(--cool-pink);
+            color: #cc4488;
             text-decoration: none;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s;
+            font-weight: bold;
         }
 
         .contact-link:hover {
-            color: var(--cool-blue);
+            color: #ff66aa;
             text-decoration: underline;
         }
 
         footer {
-            margin-top: 15px;
-            font-size: 0.85rem;
-            color: rgba(184, 193, 236, 0.6);
+            margin-top: 8px;
+            font-size: 11px;
+            color: #999999;
+            font-family: Tahoma, sans-serif;
         }
 
-        /* 響應式調整 */
+        /* 授權條款彈出視窗 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.78);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border: 2px solid #c97da3;
+            box-shadow: 5px 5px 0px #ebd2df;
+            max-width: 660px;
+            width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, #f3bfd8 0%, #fae3ee 100%);
+            padding: 8px 14px;
+            border-bottom: 1px solid #c97da3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 13px;
+            color: #6b1a41;
+            font-weight: bold;
+        }
+
+        .modal-close {
+            background: #ffffff;
+            border: 1px solid #a64d79;
+            color: #a64d79;
+            width: 20px;
+            height: 20px;
+            line-height: 16px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            background: #fce4ef;
+        }
+
+        .modal-body {
+            padding: 18px 22px;
+            overflow-y: auto;
+            text-align: left;
+            font-size: 12.5px;
+            line-height: 1.75;
+            color: #333333;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            width: 11px;
+        }
+        .modal-body::-webkit-scrollbar-track {
+            background: #fdf6fa;
+            border-left: 1px solid #ead1de;
+        }
+        .modal-body::-webkit-scrollbar-thumb {
+            background: #e6b8cf;
+            border: 1px solid #c97da3;
+        }
+
+        .terms-date {
+            background: #fff7fb;
+            border: 1px dashed #dcb8cb;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            color: #666666;
+        }
+
+        .terms-section-title {
+            color: #b82e6f;
+            font-size: 13.5px;
+            font-weight: bold;
+            margin: 16px 0 6px 0;
+            padding-bottom: 3px;
+            border-bottom: 1px dashed #e6c3d5;
+        }
+
+        .modal-body p {
+            margin-bottom: 8px;
+        }
+
+        .modal-body ul {
+            margin: 4px 0 10px 20px;
+        }
+
+        .modal-body li {
+            margin-bottom: 4px;
+        }
+
+        .modal-footer {
+            padding: 12px 18px;
+            border-top: 1px solid #ead1de;
+            background: #fdf6fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .scroll-hint {
+            font-size: 12px;
+            color: #b82e6f;
+        }
+
+        .scroll-hint.done {
+            color: #2e8b57;
+            font-weight: bold;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-cancel {
+            padding: 6px 18px;
+            border: 1px solid #b589a0;
+            background: #f5f5f5;
+            color: #555555;
+            font-size: 12.5px;
+            font-family: "PMingLiU", "新細明體", sans-serif;
+            cursor: pointer;
+        }
+
+        .btn-cancel:hover {
+            background: #eaeaea;
+        }
+
+        .btn-agree {
+            padding: 6px 22px;
+            border: 1px solid #b82e6f;
+            border-bottom: 2px solid #8a1c50;
+            border-right: 2px solid #8a1c50;
+            background: linear-gradient(180deg, #fff0f7 0%, #f2c4da 100%);
+            color: #8a1c50;
+            font-size: 12.5px;
+            font-weight: bold;
+            font-family: "PMingLiU", "新細明體", sans-serif;
+            cursor: pointer;
+        }
+
+        .btn-agree:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ffffff 0%, #ebb4ce 100%);
+        }
+
+        .btn-agree:disabled {
+            background: #eeeeee;
+            border: 1px solid #cccccc;
+            color: #999999;
+            cursor: not-allowed;
+        }
+
         @media (max-width: 600px) {
-            h1 {
-                font-size: 2rem;
-            }
             .container {
-                padding: 30px 20px;
+                padding: 24px 16px;
             }
             .download-btn {
+                width: 100%;
+            }
+            .modal-footer {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .footer-actions {
+                flex-direction: column-reverse;
+            }
+            .btn-cancel, .btn-agree {
                 width: 100%;
             }
         }
@@ -225,50 +360,36 @@
     <div class="container">
         <!-- 頂部標頭與狀態 -->
         <div class="header">
-            <div class="badge">
-                <i class="fa-solid fa-desktop"></i> 本機模式啟用中
-            </div>
+            <div class="badge">● 本機模式啟用中</div>
             <h1>ScorkiBotV2</h1>
             <p class="subtitle">
-                ScorkibotV2 專為個人資料安全而生。由Scorkibot衍生。我們採用<strong>本機模式</strong>運行，不會主動追蹤或私下儲存您的個人敏感資訊。可以搜尋不同功能。所有知識庫記憶均由您自主控制，讓您用得安心無負擔！
+                ScorkibotV2 專為個人資料安全而生，由 Scorkibot 衍生。我們採用<strong>本機模式</strong>運行，不會主動追蹤或私下儲存您的個人敏感資訊。可以搜尋不同功能，所有知識庫記憶均由您自主控制，讓您用得安心無負擔！
             </p>
         </div>
 
         <!-- 下載按鈕 -->
-        <a href="https://scorki.pse.is/botv2" class="download-btn" target="_blank">
-            <i class="fa-solid fa-download"></i> 立即下載 ScorkibotV2
-        </a>
+        <button type="button" id="openTermsBtn" class="download-btn">
+            ▼ 立即下載 ScorkiBotv2.zip ▼
+        </button>
 
         <!-- 三大隱私訴求卡片 -->
         <div class="features-grid">
-            <!-- 訴求 1 -->
             <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h3>本機運作，資料不外洩</h3>
+                <h3>◎ 本機運作，資料不外洩</h3>
                 <p>
-                    ScorkibotV2對話與搜尋主要在您的本地裝置執行，不經過未授權的第三方雲端伺服器備份或進行個人數據挖掘，從源頭徹底保障隱私安全。
+                    ScorkibotV2 對話與搜尋主要在您的本地裝置執行，不經過未授權的第三方雲端伺服器備份或進行個人數據挖掘，從源頭徹底保障隱私安全。
                 </p>
             </div>
 
-            <!-- 訴求 2 -->
             <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fa-solid fa-database"></i>
-                </div>
-                <h3>透明掌控，完全自主</h3>
+                <h3>◎ 透明掌控，完全自主</h3>
                 <p>
                     系統不會偷偷記錄私人隱私。只有在使用 <span class="command-tag">/learn</span> 指令時才會儲存特定資訊；若想刪除，隨時能透過 <span class="command-tag">/forget</span> 清除指定內容，記憶完全公開透明。
                 </p>
             </div>
 
-            <!-- 訴求 3 -->
             <div class="feature-card">
-                <div class="feature-icon">
-                    <i class="fa-solid fa-broom"></i>
-                </div>
-                <h3>隨手清空，不留痕跡</h3>
+                <h3>◎ 隨手清空，不留痕跡</h3>
                 <p>
                     對話完畢後，您可以隨時點擊工作區選單的「清除畫面」或輸入 <span class="command-tag">/clear</span> 一鍵重置當前對話，防止身邊其他人看到對話紀錄。
                 </p>
@@ -279,15 +400,177 @@
         <div class="contact-section">
             <div>
                 <span>聯絡我們：</span>
-                <a href="mailto:scorki.service@gmail.com" class="contact-link">
-                    <i class="fa-regular fa-envelope"></i> scorki.service@gmail.com
-                </a>
+                <a href="mailto:scorki.service@gmail.com" class="contact-link">scorki.service@gmail.com</a>
             </div>
             <footer>
                 <p>© 2026 Scorkibot. Designed with privacy in mind.</p>
             </footer>
         </div>
     </div>
+
+    <!-- 授權條款彈出視窗 -->
+    <div id="termsModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h2 id="modalTitle">■ scorkibot AI 模型使用授權條款</h2>
+                <button type="button" id="closeModalBtn" class="modal-close" aria-label="關閉">X</button>
+            </div>
+            
+            <div class="modal-body" id="termsBody">
+                <p class="terms-date"><strong>最後更新日期：2026 年 12 月 13 日</strong></p>
+                <p>歡迎使用 <strong>scorkibot</strong>（以下簡稱「本公司」或「授權方」）所提供之人工智慧模型、權重、介面或相關服務（以下統稱「本模型」或「授權標的」）。閣下（以下簡稱「被授權方」或「使用者」）一旦下載、存取、安裝、呼叫或以任何方式使用本模型，即表示閣下已閱讀、理解並同意受本授權條款（以下簡稱「本條款」）之拘束。若閣下不同意本條款之任何內容，請勿使用本模型。</p>
+
+                <div class="terms-section-title">第 1 條 定義</div>
+                <p><strong>「本模型」</strong>：指由 scorkibot 開發、訓練或提供之人工智慧模型，包含但不限於模型權重、參數、架構設定、推理介面或相關軟體組件。</p>
+                <p><strong>「輸入」</strong>：指被授權方提供予本模型之任何文字、影像、音訊、程式碼、資料或指令。</p>
+                <p><strong>「輸出」</strong>：指本模型基於被授權方之「輸入」所生成之任何內容、回應、預測、程式碼或資料。</p>
+                <p><strong>「衍生作品」</strong>：指基於本模型進行修改、微調（Fine-tuning）、蒸餾（Distillation）、量化（Quantization）、剪枝（Pruning）或整合所產生之任何模型或作品。</p>
+
+                <div class="terms-section-title">第 2 條 授權授予與範圍</div>
+                <p>在被授權方遵守本條款一切規定之前提下，scorkibot 授予被授權方一項非專屬、不可轉讓、不可再授權、可撤銷之有限授權，以供被授權方依本條款約定使用本模型。</p>
+                <p>使用方式（請依實際營運模式保留或調整）：</p>
+                <ul>
+                    <li>透過本公司指定之 API、雲端平台或介面進行呼叫與使用；或</li>
+                    <li>於被授權方自有或受控之環境中進行部署與推理。</li>
+                </ul>
+                <p>本條款未明示授予被授權方之所有權利，均由 scorkibot 保留。</p>
+
+                <div class="terms-section-title">第 3 條 使用限制與禁止行為</div>
+                <p>被授權方使用本模型時，不得從事或協助他人從事下列行為：</p>
+                <ul>
+                    <li><strong>違法與侵權行為</strong>：違反任何適用法律、法規或命令之行為，或侵害任何第三方之著作權、商標權、專利權、營業秘密、隱私權或其他智慧財產權。</li>
+                    <li><strong>高風險與危害行為</strong>：涉及網路攻擊、惡意軟體開發、關鍵基礎設施破壞、危險物品或武器相關資訊之生成、詐欺、垃圾訊息或未經授權之監控。</li>
+                    <li><strong>有害內容生成</strong>：生成或傳播涉及兒少剝削或虐待、暴力煽動、自殘教唆、仇恨言論、騷擾或嚴重不實資訊之內容。</li>
+                    <li><strong>模型濫用與逆向工程</strong>：
+                        <ul>
+                            <li>未經授權試圖繞過、停用或破壞本模型之安全機制、存取控制或使用限制；</li>
+                            <li>企圖透過大量查詢、模型竊取或逆向工程手段還原或提取本模型之訓練資料、系統提示詞（System Prompt）或專有架構（法律明文禁止限制之情形除外）。</li>
+                        </ul>
+                    </li>
+                    <li><strong>冒充與誤導</strong>：未經明確揭露或誤導他人將本模型之「輸出」冒充為特定自然人、機構或官方立場。</li>
+                </ul>
+
+                <div class="terms-section-title">第 4 條 衍生作品與再散布規範</div>
+                <p>除本條款另有約定外，被授權方是否得建立、使用或對外散布「衍生作品」，應依本公司針對該版本模型所公布之具體授權方案為準。</p>
+                <p>若被授權方獲准散布衍生作品，應確保接收方知悉並遵守本條款中與本模型相關之使用限制，且不得明示或暗示衍生作品係由 scorkibot 官方背書或提供技術支援（除非另有書面協議）。</p>
+
+                <div class="terms-section-title">第 5 條 智慧財產權與輸出內容</div>
+                <p><strong>模型權利</strong>：scorkibot 擁有並保留本模型及其相關技術、文件與品牌標誌之所有智慧財產權。本條款不移轉本模型之所有權予被授權方。</p>
+                <p><strong>輸入與輸出</strong>：</p>
+                <ul>
+                    <li>被授權方聲明並保證其擁有提供「輸入」之合法權利，且「輸入」不侵害他人權益。</li>
+                    <li>在適用法律允許之範圍內，因使用本模型所產生之「輸出」，其相關權益歸屬依適用法規及本公司政策認定；惟被授權方應自行評估並承擔將「輸出」用於商業、出版、醫療、法律、金融或其他專業領域之法律與實務風險。</li>
+                </ul>
+                <p><strong>相似性聲明</strong>：由於生成式人工智慧之運作特性，不同使用者基於相同或相似之「輸入」，可能產生相同或高度相似之「輸出」，scorkibot 對此不保證排他性。</p>
+
+                <div class="terms-section-title">第 6 條 資料隱私與安全性</div>
+                <p>本公司將依 scorkibot《隱私權政策》處理與保護於使用本模型過程中蒐集或傳輸之資料。</p>
+                <p>除非被授權方另行同意或符合法定/政策允許之情形，被授權方應避免於「輸入」中傳送敏感個人資料、機密資訊或受嚴格法規管制之資料。</p>
+
+                <div class="terms-section-title">第 7 條 免責聲明</div>
+                <p>本模型係按「現狀」（AS IS）及「現有可提供狀態」（AS AVAILABLE）提供。scorkibot 在法律允許之最大範圍內，明示排除一切默示或明示之保證，包括但不限於適銷性、特定用途適用性、正確性、完整性、不侵權及無中斷或無錯誤之保證。</p>
+                <p>本模型之「輸出」由人工智慧生成，可能包含錯誤、偏見、過時資訊或虛構內容（幻覺）。「輸出」不構成法律、醫療、財務、投資或其他專業建議，被授權方於採用前應自行查證。</p>
+
+                <div class="terms-section-title">第 8 條 責任限制</div>
+                <p>在適用法律允許之最大範圍內，scorkibot 及其關係企業、主管、員工與代理人，對於因使用或無法使用本模型、衍生作品或「輸出」所引起之任何間接、附隨、特殊、懲罰性或衍生性損害（包括但不限於利潤損失、商譽損失、資料遺失或業務中斷），均不負賠償責任，即使 scorkibot 已被告知該等損害發生之可能性亦同。</p>
+                <p>除法律不得限制之責任外，scorkibot 因本條款或使用本模型所生之累計賠償責任總額，以被授權方於請求事由發生前【十二（12）】個月內實際支付予 scorkibot 之授權費用為上限（若為免費使用，則以【新台幣／美元 〇〇 元】或法律允許之最低限度為上限）。</p>
+
+                <div class="terms-section-title">第 9 條 補償義務</div>
+                <p>若因被授權方違反本條款、違法使用本模型，或因被授權方提供之「輸入」侵害第三方權利，致使 scorkibot 遭受任何索賠、訴訟、罰鍰、損害或合理律師費支出，被授權方應負責為 scorkibot 辯護並使其免受損害。</p>
+
+                <div class="terms-section-title">第 10 條 條款變更、終止與存續</div>
+                <p>scorkibot 得視業務或法規需求修訂本條款，並於網站或適當管道公告。修訂生效後被授權方繼續使用本模型，視為同意修訂後之條款。</p>
+                <p>若被授權方違反本條款，scorkibot 得不經事先通知立即暫停或終止被授權方使用本模型之權限。</p>
+                <p>終止後，被授權方應立即停止使用本模型；第 1 條、第 5 條、第 7 條、第 8 條、第 9 條及第 11 條於本條款終止後仍繼續有效。</p>
+
+                <div class="terms-section-title">第 11 條 準據法與爭議解決</div>
+                <p>本條款之解釋與適用，悉依【中華民國】法律為準據法（排除涉外民事法律適用法關於反致之規定）。</p>
+                <p>因本條款所生或與之相關之任何爭議，雙方同意先本誠信協商解決；協商不成時，以【臺灣臺北地方法院】為第一審管轄法院。</p>
+            </div>
+
+            <div class="modal-footer">
+                <span id="scrollHint" class="scroll-hint">▼ 請向下捲動閱讀完整條款至最底部</span>
+                <div class="footer-actions">
+                    <button type="button" id="cancelTermsBtn" class="btn-cancel">取消</button>
+                    <button type="button" id="agreeTermsBtn" class="btn-agree" disabled>我同意並開始下載</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const openTermsBtn = document.getElementById('openTermsBtn');
+        const termsModal = document.getElementById('termsModal');
+        const termsBody = document.getElementById('termsBody');
+        const scrollHint = document.getElementById('scrollHint');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cancelTermsBtn = document.getElementById('cancelTermsBtn');
+        const agreeTermsBtn = document.getElementById('agreeTermsBtn');
+
+        // 請確保與此 HTML 相同目錄下放有合法的 ScorkiBotv2.zip（或改為實際網址）
+        const zipDownloadUrl = './ScorkiBotv2.zip';
+        const zipFileName = 'ScorkiBotv2.zip';
+
+        function triggerZipDownload() {
+            const a = document.createElement('a');
+            a.href = zipDownloadUrl;
+            a.download = zipFileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function checkScrollBottom() {
+            const isAtBottom = termsBody.scrollTop + termsBody.clientHeight >= termsBody.scrollHeight - 10;
+            if (isAtBottom) {
+                agreeTermsBtn.disabled = false;
+                scrollHint.textContent = '✔ 已閱讀至底部，可點擊同意下載';
+                scrollHint.classList.add('done');
+            }
+        }
+
+        function openModal() {
+            termsModal.classList.add('active');
+            termsModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            termsBody.scrollTop = 0;
+            agreeTermsBtn.disabled = true;
+            scrollHint.textContent = '▼ 請向下捲動閱讀完整條款至最底部';
+            scrollHint.classList.remove('done');
+
+            checkScrollBottom();
+        }
+
+        function closeModal() {
+            termsModal.classList.remove('active');
+            termsModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        termsBody.addEventListener('scroll', checkScrollBottom);
+        openTermsBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        cancelTermsBtn.addEventListener('click', closeModal);
+
+        termsModal.addEventListener('click', (e) => {
+            if (e.target === termsModal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && termsModal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        agreeTermsBtn.addEventListener('click', () => {
+            if (agreeTermsBtn.disabled) return;
+            closeModal();
+            triggerZipDownload();
+        });
+    </script>
 
 </body>
 </html>
