@@ -507,14 +507,14 @@
         const cancelTermsBtn = document.getElementById('cancelTermsBtn');
         const agreeTermsBtn = document.getElementById('agreeTermsBtn');
 
-        // 請確保與此 HTML 相同目錄下放有合法的 ScorkiBotv2.zip（或改為實際網址）
-        const zipDownloadUrl = './ScorkiBotv2.zip';
+        const zipDownloadUrl = 'https://github.com/user-attachments/files/36277919/scorkibotv2.zip';
         const zipFileName = 'ScorkiBotv2.zip';
 
         function triggerZipDownload() {
             const a = document.createElement('a');
             a.href = zipDownloadUrl;
             a.download = zipFileName;
+            a.rel = 'noopener noreferrer';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
