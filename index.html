@@ -507,13 +507,14 @@
         const cancelTermsBtn = document.getElementById('cancelTermsBtn');
         const agreeTermsBtn = document.getElementById('agreeTermsBtn');
 
-        const zipDownloadUrl = 'https://github.com/user-attachments/files/36277919/scorkibotv2.zip';
+        const zipDownloadUrl = 'https://github.com/user-attachments/files/36277965/scorkibotv2.zip';
         const zipFileName = 'ScorkiBotv2.zip';
 
         function triggerZipDownload() {
             const a = document.createElement('a');
             a.href = zipDownloadUrl;
             a.download = zipFileName;
+            a.target = '_blank';
             a.rel = 'noopener noreferrer';
             document.body.appendChild(a);
             a.click();
